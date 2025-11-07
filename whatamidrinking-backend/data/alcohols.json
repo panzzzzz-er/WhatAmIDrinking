@@ -1,0 +1,12 @@
+[
+  {"id": 1, "name": "Old Monk Rum 750ml", "brand": "Old Monk", "type": "Rum", "abv": 42.8, "price": 850, "note": "Classic dark rum"},
+  {"id": 2, "name": "Magic Moments Vodka 750ml", "brand": "Magic Moments", "type": "Vodka", "abv": 42.8, "price": 900, "note": ""},
+  {"id": 3, "name": "Blenders Pride Whisky 750ml", "brand": "Blenders Pride", "type": "Whisky", "abv": 42.8, "price": 1300, "note": "Popular choice"},
+  {"id": 4, "name": "Kingfisher Premium Beer 330ml", "brand": "Kingfisher", "type": "Beer", "abv": 4.8, "price": 120, "note": "Bottle"},
+  {"id": 5, "name": "Haywards 5000 Beer 650ml", "brand": "Haywards", "type": "Beer", "abv": 6.0, "price": 200, "note": "Strong beer"},
+  {"id": 6, "name": "Royal Stag Whisky 750ml", "brand": "Royal Stag", "type": "Whisky", "abv": 42.8, "price": 1000, "note": ""},
+  {"id": 7, "name": "Sula Sauvignon Blanc 750ml", "brand": "Sula", "type": "Wine", "abv": 12.5, "price": 1500, "note": "White wine"},
+  {"id": 8, "name": "Grover La Reserve Cabernet 750ml", "brand": "Grover", "type": "Wine", "abv": 13.5, "price": 2500, "note": "Premium red"},
+  {"id": 9, "name": "Bira White Ale 330ml", "brand": "Bira", "type": "Beer", "abv": 4.5, "price": 140, "note": ""},
+  {"id": 10, "name": "Smirnoff Ice 275ml", "brand": "Smirnoff", "type": "RTD", "abv": 4.5, "price": 180, "note": "Ready to drink"}
+]

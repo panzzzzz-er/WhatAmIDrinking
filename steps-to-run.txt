@@ -1,0 +1,57 @@
+BACKEND:
+# Go to your backend folder
+cd ~/path/to/whatamidrinking-backend
+
+# (Optional) create or activate the virtual environment
+source venv/bin/activate
+
+# Make sure dependencies are installed
+pip install -r requirements.txt
+
+# Run the Flask backend on port 5002
+python3 app.py
+
+FRONTEND:
+# Go to the frontend project
+cd ~/path/to/whatamidrinking
+
+# Install dependencies if not already done
+npm install
+
+# Start Ionic’s dev server
+ionic serve
+
+CURLS FOR TESTING
+Get list of alcohols (check the data file)
+curl -s http://localhost:5002/api/alcohols | python3 -m json.tool
+
+Create a new party
+curl -s -X POST http://localhost:5002/api/party \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Weekend Bash", "organiser_name": "Mohit"}' | python3 -m json.tool
+
+Join the party as different users
+curl -s -X POST http://localhost:5002/api/party/ZIKMB2/join \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Aarav"}' | python3 -m json.tool
+
+Save each user’s preferences
+curl -s -X POST http://localhost:5002/api/party/ZIKMB2/preferences \
+  -H "Content-Type: application/json" \
+  -d '{"member_id": 1, "prefs": [1,2,3]}' | python3 -m json.tool
+
+Run the allocation (assign top preferences)
+curl -s -X POST http://localhost:5002/api/party/ZIKMB2/allocate | python3 -m json.tool
+
+Compute the bill (individual split)
+curl -s -X POST http://localhost:5002/api/party/ZIKMB2/compute-bill \
+  -H "Content-Type: application/json" \
+  -d '{"split": "individual"}' | python3 -m json.tool
+
+Compute the bill (equal split)
+curl -s -X POST http://localhost:5002/api/party/ZIKMB2/compute-bill \
+  -H "Content-Type: application/json" \
+  -d '{"split": "equal"}' | python3 -m json.tool
+
+Get full party data (members, prefs, allocations)
+curl -s http://localhost:5002/api/party/ABC123 | python3 -m json.tool

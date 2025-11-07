@@ -1,0 +1,208 @@
+WhatAmIDrinking? — Functional Explanation Document
+
+1. Overview
+
+WhatAmIDrinking? is a mobile-friendly web application built using Ionic + Angular for the frontend and Flask (Python) for the backend.
+It helps groups organize parties, record drink preferences, and automatically compute fair bills or allocations based on participants’ choices.
+
+The app is designed for social gatherings where drinks or expenses are shared — allowing the organiser to easily track who drank what and how much each person owes.
+
+2. Core Idea
+
+The app eliminates confusion during or after parties about “who owes what.”
+Each party has:
+
+A unique Party Code
+
+A list of members
+
+Each member’s drink preferences
+
+A record of allocations and computed bills
+
+3. Functional Modules
+
+A. Party Creation (Organiser)
+
+The organiser starts by creating a new party from the home page.
+
+They provide:
+
+Party name
+
+Organiser name
+
+The backend generates a unique party code and returns it to the frontend.
+
+Once created, the organiser (and others) can join the party using that code.
+
+Frontend Path: /
+Backend Endpoint: POST /api/party
+
+B. Joining a Party (Member)
+
+Any user can join an existing party using its code.
+
+They enter:
+
+Their name
+
+(Optionally) an avatar
+
+The backend assigns a member ID and returns it to the frontend.
+
+Once joined, users can go to the Preferences page to select their preferred drinks.
+
+Frontend Path: /preferences/:partyCode
+Backend Endpoint: POST /api/party/<code>/join
+
+C. Managing Preferences
+
+On the Preferences page, users can:
+
+See a searchable list of available drinks.
+
+Select or deselect drinks they like.
+
+Save their choices to the server.
+
+The preferences are stored on the backend linked to the specific member and party.
+
+Frontend Path: /preferences/:partyCode
+Backend Endpoint: POST /api/party/<code>/preferences
+
+D. Viewing Bills / Allocations
+
+The organiser (or any member) can view the computed results on the Bill page.
+
+The backend calculates:
+
+Each member’s share based on selected drinks.
+
+Totals per person and per drink.
+
+Split modes: individual (based on what each person selected) or equal (everyone pays equally).
+
+Results are displayed dynamically in the frontend.
+
+Frontend Path: /bill/:partyCode
+Backend Endpoints:
+
+POST /api/party/<code>/allocate
+
+POST /api/party/<code>/compute-bill
+
+4. Current Functionality Summary
+
+Module	Functionality	Status
+Backend Setup	Flask server running on port 5002	Done
+Frontend Setup	Ionic + Angular app with routing	Done
+Party Service	API communication between frontend and backend	Done
+Home Page	Create new party, join by code, navigate to preferences/bill	Functional
+Preferences Page	View drinks, search drinks, select preferences	Basic UI loaded, search not working yet
+Bill Page	Fetch computed results, display allocations	API ready, front-end link pending
+API Testing	cURL commands working for endpoints	Done
+Error Handling	Display error/success messages	Implemented
+Styling / UX	Ionic UI components, dark mode ready	Good base UI
+
+5. Tech Stack
+
+Frontend:
+
+Framework: Ionic + Angular (Standalone Components)
+
+Language: TypeScript, HTML, SCSS
+
+Modules: @ionic/angular, @angular/router, @angular/forms, HttpClientModule
+
+Backend:
+
+Framework: Flask (Python)
+
+Endpoints: REST APIs for CRUD operations
+
+Libraries: Flask, Flask-CORS, JSON
+
+Port: 5002
+
+Communication:
+
+Base URL: http://localhost:5002
+
+Format: JSON (application/json)
+
+6. Workflow (Simplified)
+
+Home Page → Preferences Page → Backend → Bill Page
+
+7. Example API Calls
+
+Create Party:
+
+curl -X POST http://localhost:5002/api/party \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Weekend Bash", "organiser_name": "Mohit"}'
+
+
+Join Party:
+
+curl -X POST http://localhost:5002/api/party/ABC123/join \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Rahul", "avatar": null}'
+
+
+Save Preferences:
+
+curl -X POST http://localhost:5002/api/party/ABC123/preferences \
+  -H "Content-Type: application/json" \
+  -d '{"member_id": 1, "prefs": [2, 5, 9]}'
+
+
+Compute Bill:
+
+curl -X POST http://localhost:5002/api/party/ABC123/compute-bill \
+  -H "Content-Type: application/json" \
+  -d '{"split": "individual"}'
+
+
+8. Next Planned Features
+
+Fix Search Function: enable live filtering of drinks list in Preferences page
+
+Implement “Run Allocation” Logic: compute allocations per drink/member
+
+Finalize “Compute Bill”: connect backend formula to frontend view
+
+Save Local History: store last joined parties in localStorage
+
+Deploy Android Build: via Ionic Capacitor
+
+Optional Hosting: deploy backend (Render) and frontend (Netlify)
+
+9. Example Use Case Flow
+
+Mohit creates a new party called Weekend Bash → gets party code ABC123.
+
+Friends join using that code.
+
+Everyone selects drinks they like on the Preferences page.
+
+Organiser clicks Run Allocation → backend divides costs.
+
+Compute Bill splits the total among members.
+
+Each member sees their final due on the Bill page.
+
+10. Current Development Status (v0.2 — November 2025)
+
+Home Page: Working
+Preferences Page: Partially working (UI active, search needs fix)
+Bill Page: Under setup
+Backend APIs: Functional
+Frontend-Backend Link: Working
+Data Persistence: To be added
+UI Polishing: Pending minor updates
+
+Summary:
+The app is fully bootstrapped and integrated — users can create, join, and save preferences for parties.
+Next steps include connecting allocation and billing logic, fixing search, and preparing a mobile build using Capacitor.
